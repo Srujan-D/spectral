@@ -1,3 +1,4 @@
+from pathlib import Path
 import os
 import matplotlib.pyplot as plt
 import numpy as np
@@ -18,7 +19,7 @@ from commonroad.prediction.prediction import TrajectoryPrediction
 
 
 # generate path of the file to be opened
-file_path = "/home/srujan_d/RISS/code/btrapz/src/commonroad/xml/ZAM_Tutorial-1_1_T-1.xml"
+file_path = str(Path(__file__).resolve().parent / "xml" / "ZAM_Tutorial-1_1_T-1.xml")
 
 # read in the scenario and planning problem set
 scenario, planning_problem_set = CommonRoadFileReader(file_path).open()

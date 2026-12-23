@@ -20,7 +20,7 @@ extern "C"
 	double find_traj(Params *p)
 	{
 		double acc;
-		ifstream ifs("/home/srujan_d/RISS/code/btrapz/src/c_road_s1_2.txt");
+		ifstream ifs(SPECTRAL_RUN_DIR "c_road_s1_2.txt");
 		// ifstream ifs(path);
 
 		double mscale = 1.0;
@@ -285,7 +285,7 @@ extern "C"
 
 		acc = a_cost;
 
-		std::string file = "/home/srujan_d/RISS/code/btrapz/src/s1_slt_3d_";
+		std::string file = SPECTRAL_RUN_DIR "s1_slt_3d_";
 		file += std::to_string(iteration) + ".txt";
 		ofstream ofs(file);
 		if (!ofs.is_open())

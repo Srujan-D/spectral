@@ -1,4 +1,5 @@
 #!/usr/bin/python3
+from pathlib import Path
 import numpy as np
 from math import *
 from math import pi, fmod
@@ -347,8 +348,8 @@ from commonroad.prediction.prediction import TrajectoryPrediction
 
 
 
-# file_path = "/home/srujan_d/RISS/code/btrapz/src/commonroad/xml/ZAM_Tutorial-1_1_T-1.xml"
-file_path = "/home/srujan_d/RISS/code/btrapz/src/commonroad/xml/s3.xml"
+# file_path = str(Path(__file__).resolve().parent / "xml" / "ZAM_Tutorial-1_1_T-1.xml")
+file_path = str(Path(__file__).resolve().parent / "xml" / "s3.xml")
 scenario, planning_problem_set = CommonRoadFileReader(file_path).open()
 
 planning_problem = list(planning_problem_set.planning_problem_dict.values())[0]
@@ -378,7 +379,7 @@ plt.show()
 #                                 orientation = 0.197,
 #                                 time_step = 0)
 
-input_txt = "/home/srujan_d/RISS/code/btrapz/src/s1_slt_3d_2.txt"
+input_txt = Path(__file__).resolve().parents[2] / "results/archive/s1_slt_3d_2.txt"
 f = open(input_txt)
 ego_y = []
 ego_x = []

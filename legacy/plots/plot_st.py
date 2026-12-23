@@ -1,3 +1,4 @@
+from src.paths import RUN
 import math
 from turtle import color
 import matplotlib.pyplot as plt
@@ -8,7 +9,7 @@ pwd = os.getcwd()
 
 mscale = 10.0
 
-input_txt = '/home/srujan_d/RISS/code/riss/src/btrapz/src/slt_3d.txt'
+input_txt = RUN / 'slt_3d.txt'
 x = []
 y = []
 
@@ -60,6 +61,6 @@ corridor1_x = [13,13,14,14]
 corridor1_y = [0,30,30,0]
 ax1.add_patch(patches.Polygon(xy=list(zip(corridor1_x,corridor1_y)), fill=True, color='orange'))
 
-plt.savefig('/home/srujan/RISS/code/riss/src/btrapz/src/figures/st_plot')
+plt.savefig(RUN / 'st_plot')
 
 plt.show()

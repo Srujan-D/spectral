@@ -1,4 +1,6 @@
 #!/usr/bin/python3
+from pathlib import Path
+from src.paths import RUN
 from scipy.spatial import ConvexHull, distance
 from matplotlib import pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
@@ -30,7 +32,7 @@ import copy
 import numpy as np
 from sqlalchemy import true
 
-from trp_wrapper import find_traj
+from src.trp_wrapper import find_traj
 
 from commonroad.scenario.scenario import Scenario
 from commonroad.scenario.trajectory import State
@@ -381,7 +383,7 @@ def frenet_to_cartesian3D(rs, rx, ry, rtheta, rkappa, rdkappa, s_condition, d_co
 
 def write_bounds(bounds, ego):
 	corridor_file = open(
-		"/home/srujan_d/RISS/code/btrapz/src/c_road_s1_2.txt", 'w')
+		RUN / "c_road_s1_2.txt", 'w')
 	corridor_file.write("71 0.1\n\n")
 	corridor_file.write(str(0.0) + " " + str(round(ego.velocity *
 						cos(ego.orientation), 2)) + " " + str(0.0) + "\n\n")
@@ -466,7 +468,7 @@ def write_reference_traj(corridor_file):
 	
 	#using last local path as reference trajectory 
 
-	input_txt = "/home/srujan_d/RISS/code/btrapz/src/s1_slt_3d_201.txt"
+	input_txt = RUN / "s1_slt_3d_201.txt"
 	f = open(input_txt)
 	ref_y = []
 	ref_x = []
@@ -1030,8 +1032,8 @@ plt.rcParams.update({'figure.max_open_warning': 0})
 # import functions to read xml file and visualize commonroad objects
 
 
-# file_path = "/home/srujan_d/RISS/code/btrapz/src/commonroad/xml/ZAM_Tutorial-1_1_T-1.xml"
-file_path = "/home/srujan_d/RISS/code/btrapz/src/commonroad/xml/s4.xml"
+# file_path = str(Path(__file__).resolve().parent / "xml" / "ZAM_Tutorial-1_1_T-1.xml")
+file_path = str(Path(__file__).resolve().parent / "xml" / "s4.xml")
 scenario, planning_problem_set = CommonRoadFileReader(file_path).open()
 
 planning_problem = list(planning_problem_set.planning_problem_dict.values())[0]
@@ -1122,7 +1124,7 @@ scenario.add_objects(dynamic_obs)
 
 
 def run_ego(ego, global_t, curr, succ, curr_state):
-	input_txt = "/home/srujan_d/RISS/code/btrapz/src/s1_slt_3d_201.txt"
+	input_txt = RUN / "s1_slt_3d_201.txt"
 	f = open(input_txt)
 	ego_y = []
 	ego_x = []
@@ -1259,7 +1261,7 @@ def run_ego(ego, global_t, curr, succ, curr_state):
 	return ego
 
 
-input_txt = "/home/srujan_d/RISS/code/btrapz/src/s1_slt_3d_2.txt"
+input_txt = RUN / "s1_slt_3d_2.txt"
 f = open(input_txt)
 ego_y = []
 ego_x = []
@@ -1340,11 +1342,11 @@ source = ''
 # write new scenario
 # fw = CommonRoadFileWriter(scenario, planning_problem_set, author, affiliation, source, tags)
 
-# filename = "/home/srujan_d/RISS/code/btrapz/src/commonroad/xml/s5.xml"
+# filename = str(Path(__file__).resolve().parent / "xml" / "s5.xml")
 # fw.write_to_file(filename, OverwriteExistingFile.ALWAYS)
 
 
-# file_path = "/home/srujan_d/RISS/code/btrapz/src/commonroad/xml/s4.xml"
+# file_path = str(Path(__file__).resolve().parent / "xml" / "s4.xml")
 
 # scenario, planning_problem_set = CommonRoadFileReader(file_path).open()
 
@@ -1507,7 +1509,7 @@ def call_plot_car(centres, cars, ref):
 	y.clear()
 	z.clear()
 	plt.savefig(
-		"/home/srujan_d/RISS/code/btrapz/src/commonroad/trajectory/with_orient/replan_cont/slt/traj_s1_"+str(j)+".png")
+		RUN / "replan_cont/slt" / f"traj_s1_{j}.png")
 	# plt.show()
 	plt.close()
 
@@ -1584,7 +1586,7 @@ for i in range(0, 141):
 
 	# plot_car(centre1, obj1, fig, ax)
 	# plot_car(centre2, obj2, fig, ax)
-	# plt.savefig("/home/srujan_d/RISS/code/btrapz/src/commonroad/trajectory/with_orient/slt/traj_s1_"+str(j)+".png")
+	# plt.savefig(RUN / "slt" / f"traj_s1_{j}.png")
 	# plt.show()
 
 	# print(centre1, centre2)
@@ -1627,7 +1629,7 @@ for i in range(0, 141):
 	# plt.pause(0.0001)
 	# plt.margins(0, 0)
 	plt.savefig(
-		"/home/srujan_d/RISS/code/btrapz/src/commonroad/trajectory/with_orient/diff_replan_cont/traj_s1_"+str(j)+".png")
+		RUN / "diff_replan_cont" / f"traj_s1_{j}.png")
 
 
 # plt.draw()

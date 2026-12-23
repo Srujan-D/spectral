@@ -1,0 +1,12 @@
+/build*/
+/.venv/
+/.vscode/
+__pycache__/
+*.py[cod]
+*.o
+*.so
+*.dylib
+.DS_Store
+/src/cub
+/src/trp
+/runs/

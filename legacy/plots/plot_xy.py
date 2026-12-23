@@ -1,3 +1,4 @@
+from src.paths import RUN
 import math
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
@@ -6,7 +7,7 @@ import os
 pwd = os.getcwd()
 
 
-input_txt = '/home/srujan/RISS/code/riss/src/btrapz/src/x_y_path.txt'
+input_txt = RUN / 'x_y_path.txt'
 x = []
 y = []
 
@@ -61,6 +62,6 @@ ax1.add_patch(patches.Polygon(xy=list(zip(obs1_x,obs1_y)), fill=True))
 
 # ax1.add_patch(patches.Polygon(xy=list(zip(obs2_x,obs2_y)), fill=True))
 
-plt.savefig('/home/srujan/RISS/code/riss/src/btrapz/src/figures/x_y_computed')
+plt.savefig(RUN / 'x_y_computed')
 
 plt.show()
